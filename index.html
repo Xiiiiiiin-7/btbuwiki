@@ -2018,7 +2018,6 @@
         timing: '本科毕业后申请',
         audience: '适合想考研二战的同学',
         highlight: '不能和本专业相同',
-        url: 'https://zsb.btbu.edu.cn/zskx/e16fc30db62e43898d2d071e2777f24c.htm',
         steps: ['本科毕业后关注招生快讯', '提交双学位申请', '按要求修读不同专业学位'],
         details: [
           '本科毕业后申请，不能和本专业相同。适合想考研二战、希望保持应届状态与学习节奏的同学。'
@@ -2376,11 +2375,11 @@
         id: 'acad-transfer', category: 'acad', type: '校园实操', priority: 5, policyNote: true,
         policyText: '具体要求、可选专业及时间每年可能调整，以当年官方通知为准。',
         title: '转专业、辅修、双学位与微专业',
-        summary: '4 选 1 切换 Tab + 横向对比总览表，含转专业平转/降转与补学分、辅修、双学位、微专业及全部 4 条官方链接。',
+        summary: '4 选 1 切换 Tab + 横向对比总览表，含转专业平转/降转与补学分、辅修、双学位、微专业及 3 条可用官方链接。',
         timing: '转专业 9 月 / 辅修 3 月初 / 双学位毕业后',
         host: '教务处 / 招生办公室',
         url: '',
-        overview: '北工商为本科生提供了转专业、辅修、双学位与微专业四类跨专业学习路径。点击下方 Tab 可查看每一项的详细流程、注意点与官方链接：',
+        overview: '北工商为本科生提供了转专业、辅修、双学位与微专业四类跨专业学习路径。点击下方 Tab 可查看每一项的详细流程、注意点与可用的官方链接：',
         transferWidget: true,
         points: [
           '转专业：大二开学 9 月申请，平转要求绩点高、降转多一年成本；转入后务必核对补修学分并及时联系教秘',
@@ -3088,7 +3087,7 @@
       const dormText = (item.dormTable || []).map(x => `${x.zone} ${x.beds} ${x.bath} ${x.note}`).join(' ');
       const scholarText = (item.scholarshipTable || []).map(x => `${x.name} ${x.amount} ${x.note}`).join(' ');
       const transferText = item.transferWidget
-        ? TRANSFER_TABS.map(t => `${t.label} ${t.timing} ${t.audience} ${t.highlight} ${t.url} ${t.steps.join(' ')} ${t.details.join(' ')}`).join(' ')
+        ? TRANSFER_TABS.map(t => `${t.label} ${t.timing} ${t.audience} ${t.highlight} ${t.url || ''} ${t.steps.join(' ')} ${t.details.join(' ')}`).join(' ')
         : '';
       const ladderText = (item.difficultyLadder || []).map(x => x.label).join(' ');
       const timelineText = (item.abroadTimeline || []).map(x => `${x.title} ${x.desc}`).join(' ');
@@ -4188,6 +4187,7 @@
                 ${current.details.map(d => `<li>${highlightText(d, searchQuery)}</li>`).join('')}
               </ul>
             </div>
+            ${current.url ? `
             <div class="url-bar">
               <div style="min-width:0;flex:1;">
                 <div style="font-size:11px;color:var(--ok);opacity:0.88;font-weight:700;">${escapeHtml(current.label)}官方通知入口</div>
@@ -4197,7 +4197,7 @@
                 <a class="url-open-btn" href="${escapeHtml(current.url)}" target="_blank" rel="noopener noreferrer">打开页面 ↗</a>
                 <button type="button" class="icon-btn" data-copy-url="${escapeHtml(current.url)}" style="border-color:rgba(4,120,87,0.3);color:var(--ok);background:var(--surface);">复制网址</button>
               </div>
-            </div>
+            </div>` : ''}
           </div>
         </div>
         <div>
@@ -4213,7 +4213,7 @@
                       <td>${escapeHtml(t.timing)}</td>
                       <td>${escapeHtml(t.audience)}</td>
                       <td>${escapeHtml(t.highlight)}</td>
-                      <td><a href="${escapeHtml(t.url)}" target="_blank" rel="noopener noreferrer" style="white-space:nowrap;font-weight:600;">查看 ↗</a></td>
+                      <td>${t.url ? `<a href="${escapeHtml(t.url)}" target="_blank" rel="noopener noreferrer" style="white-space:nowrap;font-weight:600;">查看 ↗</a>` : `<span style="color:var(--text-muted);">暂无</span>`}</td>
                     </tr>
                   `).join('')}
                 </tbody>
