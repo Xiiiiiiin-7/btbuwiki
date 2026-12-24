@@ -9,6 +9,8 @@
   <meta name="robots" content="index,follow" />
   <meta property="og:title" content="北京工商大学全方位指南 · BTBU Wiki" />
   <meta property="og:description" content="北京工商大学（BTBU）非官方学生整理校园全方位指南，含新生报到、公费医疗、选课评优、四大竞赛、保研考研留学考公、学校资源及各专业共享复习资料库。" />
+  <meta property="og:url" content="https://xiiiiiiin-7.github.io/btbuwiki/" />
+  <link rel="canonical" href="https://xiiiiiiin-7.github.io/btbuwiki/" />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#1d4ed8" />
   <style>
@@ -1691,6 +1693,96 @@
     @media (min-width: 961px) {
       .workspace { padding-bottom: 36px; }
     }
+
+    /* V14 quick directory, phones, portals, delivery, graduation & form hint styles */
+    .sidebar-note-top {
+      font-size: 11.5px;
+      color: var(--warn);
+      background: var(--warn-soft);
+      border: 1px solid var(--amber-border);
+      border-radius: 8px;
+      padding: 6px 9px;
+      line-height: 1.45;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .quick-group-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 4px 0 7px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .phone-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+    .phone-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+    .phone-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .phone-name { font-size: 13px; font-weight: 700; color: var(--text); }
+    .phone-num-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .phone-link {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .phone-link:hover { text-decoration: underline; }
+    .phone-desc { font-size: 11.5px; color: var(--text-muted); line-height: 1.45; }
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+    .form-hint { font-size: 11.5px; color: var(--text-muted); line-height: 1.4; }
+    .url-warning {
+      font-size: 12px; color: var(--warn); background: var(--warn-soft);
+      border: 1px solid var(--amber-border); border-radius: 8px; padding: 8px 11px;
+    }
+    .grad-check-detail {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      line-height: 1.5;
+    }
+    .check-step.checked .grad-check-detail { text-decoration: none; opacity: 0.72; }
+    .grad-timeline-note {
+      font-size: 12px; color: var(--text-secondary); line-height: 1.6;
+    }
+    .empty-wip-box {
+      font-size: 13px; color: var(--text-secondary); background: var(--surface-soft);
+      border: 1px dashed var(--border); border-radius: 10px; padding: 12px 14px; margin-top: 10px;
+      line-height: 1.6;
+    }
+    @media (max-width: 600px) {
+      .phone-grid, .portal-grid { grid-template-columns: minmax(0, 1fr); }
+    }
 </style>
 </head>
 <body>
@@ -1723,12 +1815,13 @@
       </div>
 
       <div class="sidebar-footer">
+        <p class="sidebar-note-top">下方仅影响你自己的手机，不公开同步</p>
         <button class="side-action-btn primary" id="btnAddEntry">＋ 收录新词条</button>
         <button class="side-action-btn" id="btnExport">导出备份 JSON</button>
         <button class="side-action-btn" id="btnImport">导入合并 JSON</button>
         <input type="file" id="importFileInput" accept="application/json,.json" style="display:none" />
         <p class="sidebar-note">
-          收藏、备注、评论、报到/报销/入党勾选进度与自定义词条保存在本地浏览器；支持导入合并 BTBU 旧版备份 JSON。
+          收藏、备注、评论、报到/报销/入党/离校勾选进度与自定义词条保存在当前浏览器本地；换设备或换网址可通过导出/导入 JSON 合并。
         </p>
       </div>
     </aside>
@@ -1794,6 +1887,8 @@
             <div class="hot-links">
               <span>热门关键词：</span>
               <button type="button" class="hot-link" data-hot="资料库">资料库</button>
+              <button type="button" class="hot-link" data-hot="常用电话">常用电话</button>
+              <button type="button" class="hot-link" data-hot="快递外卖">快递外卖</button>
               <button type="button" class="hot-link" data-hot="公费医疗">公费医疗</button>
               <button type="button" class="hot-link" data-hot="转专业">转专业</button>
               <button type="button" class="hot-link" data-hot="辅修">辅修</button>
@@ -1898,7 +1993,8 @@
             </div>
             <div class="form-field">
               <label for="fUrl">官方网址（选填）</label>
-              <input id="fUrl" placeholder="例如：xyj.5iidea.com" />
+              <input id="fUrl" placeholder="例如：xyj.5iidea.com 或 https://..." />
+              <span class="form-hint">仅支持域名或 http/https 链接，勿含空格或中文</span>
             </div>
             <div class="form-field full">
               <label for="fTags">搜索关键词 / 标签（选填，用逗号或空格分隔）</label>
@@ -1940,8 +2036,9 @@
 
   <script>
     const CATEGORIES = [
-      { id: 'life', name: '生活', color: '#059669', desc: '覆盖新生报到时间线与待办清单、公费医疗报销、校区宿舍分布、公众号与 APP 一键复制墙，以及毕业生离校指南。' },
-      { id: 'acad', name: '学习', color: '#2563eb', desc: '培养方案、结课方式、学生手册、选课与 lvpn、绩点 vs 综测、奖学金与荣誉称号速查表，以及转专业/辅修/双学位/微专业。' },
+      { id: 'quick', name: '校园救急与常用入口', shortName: '救急/常用', color: '#dc2626', desc: '汇总保卫处 24 小时值班电话、校医院、心理咨询、网络与宿舍报修、学校常用官网入口，以及两校区地址、快递站与外卖说明。' },
+      { id: 'life', name: '生活', color: '#059669', desc: '覆盖新生报到时间线与待办清单、公费医疗报销、校区宿舍分布、公众号与 APP 一键复制墙，以及毕业生离校指南（含 2026 PDF）。' },
+      { id: 'acad', name: '学习', color: '#2563eb', desc: '培养方案、结课方式、学生手册、选课与 lvpn、绩点 vs 综测、奖学金与荣誉称号速查表，以及转专业/辅修/第二学士学位/微专业。' },
       { id: 'comp', name: '竞赛', color: '#db2777', desc: '已更新挑战杯、国创赛（原互联网+）、大广赛（北工商 A 类）、学院奖（北工商 C 类）、大英赛（含官方入口）的赛道、定级与加分规则；含较多语传/广告专业实例，欢迎其他学院同学投稿补充。' },
       { id: 'grad', name: '毕业去向', color: '#7c3aed', desc: '工作校招、保研（推免）、国内考研、出国留学（含专业选择与留服认证提醒），以及考公考编与入党指南。' },
       { id: 'res', name: '学校资源', color: '#d97706', desc: '包含各专业共享复习资料库（含投稿收集表）、图书馆（线下/线上宝藏资源）、免费正版 WPS 会员、两校区班车时刻表、健身房及志愿活动渠道。' }
@@ -1961,7 +2058,17 @@
     const LEGACY_STORAGE_KEYS = ['btbu_wiki_v3', 'btbu_wiki_v2', 'btbu_wiki_v1', 'ad_uni_wiki_v1'];
     const MEDICAL_PDF_URL = 'https://xyy.btbu.edu.cn/docs/2026-09/cd51ad207e294c9cb921d0a4df4e7c66.pdf';
     const PARTY_PDF_URL = 'https://caai.btbu.edu.cn/docs/2025-04/7ea0cccc2af24b1597e2b207d0b68737.pdf';
-    const GRAD_LEAVE_URL = 'https://mp.weixin.qq.com/s/-i5gkmnedYvDJl4LyII5vQ';
+    const GRAD_LEAVE_PDF_PATH = './btbu-2026-graduation-guide.pdf';
+    const GRAD_DORM_2026_URL = 'https://ggswc.btbu.edu.cn/xzgz/tzgg/27af304590fa469896ad99a80f81046b.htm';
+    const PORTAL_SSO_URL = 'https://sso.btbu.edu.cn/login';
+    const JWC_URL = 'https://jwc.btbu.edu.cn/';
+    const CALENDAR_URL = 'https://www.btbu.edu.cn/xysh/xl/index.htm';
+    const XSC_GUIDE_URL = 'https://xsc.btbu.edu.cn/zlxz/bszn/index.htm';
+    const BWC_URL = 'https://bwc.btbu.edu.cn/';
+    const XYY_URL = 'https://xyy.btbu.edu.cn/';
+    const LIB_CARSI_URL = 'https://lib.btbu.edu.cn/zygg/2f9137a8841d44e4a9692a53ec2e30e5.htm';
+    const NIC_FAQ_URL = 'https://nic.btbu.edu.cn/cjwt/index2.htm';
+    const FRESHMAN_100_PDF_URL = 'https://welcome.btbu.edu.cn/docs/2026-08/e8fb5d5cbe80408ba753a504951c1070.pdf';
     const LIB_SEAT_URL = 'https://lib.btbu.edu.cn/dzfw/760fe761c5154f40bd569d8063231812.htm';
     const LIB_MOVIE_URL = 'https://mp.weixin.qq.com/s/t1Dq69vrXwAxK7PynOWy9g';
     const LIB_HOME_URL = 'https://lib.btbu.edu.cn/tjzy/56419.htm';
@@ -1983,6 +2090,104 @@
       '等待约 1 周线上审核结果',
       '审核通过后将所有材料整理好交到校医院投递处（约 1 个月后报销款到账）'
     ];
+
+    const GRADUATION_TIMELINE = [
+      { date: '5 月 22 日前', item: '户口迁移第 1 批次由学院统一提交数据（第 2 批次离校后线上办理）' },
+      { date: '6 月 8 日前', item: '欠费毕业生学宿费补缴' },
+      { date: '6 月 15 日前', item: '团员组织关系转接完成；行李暂存 / 邮寄服务启动；助学贷款信息采集或毕业信息填写完成' },
+      { date: '6 月 18 日前', item: '毕业生图书退还' },
+      { date: '6 月 20 日前', item: '毕业生党员组织关系转出完成' },
+      { date: '6 月 21 日前', item: '完成宿舍退宿；行李暂存 / 邮寄服务截止；公费医疗报销待遇截止（含当日）' },
+      { date: '6 月 22 日', item: '所有离校手续全部完成；毕业生宿舍统一清扫' },
+      { date: '6 月 23 日', item: '阜成路校区毕业生公费医疗报销审核截止' },
+      { date: '6 月 24 日', item: '良乡主校区毕业生公费医疗报销审核截止（正文另注 6 月 22 日、24 日）' },
+      { date: '7 月 15 日前', item: '完成 2026 届北京高校毕业生就业创业状况问卷调查' },
+      { date: '8 月 31 日 12:00 前', item: '在北京工商大学就业指导与服务网完成毕业去向登记' }
+    ];
+
+    const GRADUATION_STEPS = [
+      { key: 'g0', deadline: '6 月 8 日前', title: '学宿费补缴', detail: '欠费毕业生关注「北京工商大学计划财务处」公众号补缴；咨询电话 68984897、81353822。' },
+      { key: 'g1', deadline: '6 月 15 日前', title: '团组织关系转接', detail: '通过「青春北京公众号—北京共青团系统」办理；地点为各学院团委。' },
+      { key: 'g2', deadline: '6 月 15 日前', title: '助学贷款信息采集 / 毕业信息填写', detail: '本科生关注「学生资助」公众号；研究生可在北京银行办理提前还款。' },
+      { key: 'g3', deadline: '6 月 18 日前', title: '图书退还（丢书需现场办理）', detail: '在「我的图书馆」核对无欠书即自动办结；地点：良乡东区二层大厅 / 中区一层东口、阜成路二层 201 室或 24h 自助借还机（电话 68984616、81353285）。丢书须持一卡通现场办（良乡赔书仅在东区馆），可买同版或高一版归还，或按办法赔付。' },
+      { key: 'g4', deadline: '6 月 20 日前', title: '党组织关系转接', detail: '毕业生党员通过「党员 E 先锋」线上系统或纸质介绍信转接；地点为各学院党组织。' },
+      { key: 'g5', deadline: '第 1 批 5 月 22 日前', title: '户口迁移（仅限在校落户者）', detail: '京籍及未迁入学校者不涉及；第 1 批由学院统一交数据，第 2 批离校后线上办。户籍王老师微信服务号：13693622468。' },
+      { key: 'g6', deadline: '6 月 21 日前', title: '宿舍腾退与交还钥匙 / 遥控器', detail: '将房间钥匙与空调遥控器交还值班室线上办退宿（丢失须自配 / 自购补还）；6 月 22 日统一清扫并处理未搬离物品。' },
+      { key: 'g7', deadline: '6 月 15–21 日', title: '行李邮寄（及符合条件者暂存）', detail: '邮寄点：阜成路东区双子楼下、西区 5 号楼西南侧；良乡中区二组团东侧、五组团东侧、西区 11 号楼南侧（合作：韵达/中通/顺丰/京东）。暂存仅限升学本校研/博/二学位或京内兄弟高校研且未分宿者，9:00–11:00 / 14:30–16:30 办于良乡西区 12、13 号楼值班室。' },
+      { key: 'g8', deadline: '6 月 21–24 日', title: '公费医疗报销 & 留存北京银行卡', detail: '6 月 21 日（含）起费用自理；审核截止：阜成路 6 月 23 日、良乡 6 月 22 日与 24 日。退费到账前勿注销北京银行卡，建议至少留存 6 个月以便发放毕业生奖学金等。' },
+      { key: 'g9', deadline: '离校前完成', title: '校园卡 / 校园网注销 & 线上离校系统', detail: '离校后网信中心冻结核算余额返还至北京银行卡（延期毕业生需教务处或学院提申请）。校内网或 VPN 登录学务 / 研工系统查进度并办结【离校确认环节】后再领证。' },
+      { key: 'g10', deadline: '7 月 15 日 / 8 月 31 日', title: '就业创业问卷与毕业去向登记', detail: '7 月 15 日前完成就业创业状况问卷调查；8 月 31 日 12:00 前在「北京工商大学就业指导与服务网」完成毕业去向登记。' }
+    ];
+
+    const QUICK_PHONE_GROUPS = [
+      {
+        title: '🚨 保卫处（24 小时值班）',
+        items: [
+          { name: '良乡校区保卫处', num: '010-81351110', dial: '01081351110', desc: '东区钟楼；夜间独自返校怕黑可拨此电话预约护送（另一办公电话：81353386）' },
+          { name: '阜成路校区保卫处', num: '010-68984110', dial: '01068984110', desc: '西区图书馆南侧办公室（另一办公电话：68984785；暂未开通护送预约）' },
+          { name: '校外紧急报警', num: '110', dial: '110', desc: '校外遇到紧急情况直接拨打 110' }
+        ]
+      },
+      {
+        title: '🏥 校医院（官方联系页 xyy.btbu.edu.cn）',
+        items: [
+          { name: '良乡 · 急诊值班室', num: '010-81353210', dial: '01081353210', desc: '急诊值班室座机' },
+          { name: '良乡 · 医生值班手机', num: '17810690120', dial: '17810690120', desc: '良乡主校区医生值班电话' },
+          { name: '良乡 · 挂号室（公费医疗）', num: '010-81353502', dial: '01081353502', desc: '全科：81353656 / 81353775；药房：81353359' },
+          { name: '阜成路 · 急诊值班室', num: '010-68987022', dial: '01068987022', desc: '阜成路校区急诊值班座机' },
+          { name: '阜成路 · 挂号室（公费医疗）', num: '010-68984403', dial: '01068984403', desc: '药房：68984550；中医科：68984017；化验室：68984707' },
+          { name: '校计生办咨询', num: '010-68984019', dial: '01068984019', desc: '阜成路校区校医院 2 楼 203（如开具婚育证明等）' }
+        ]
+      },
+      {
+        title: '💙 心理咨询中心（xlzx.btbu.edu.cn）',
+        items: [
+          { name: '心理咨询预约电话', num: '010-81353002', dial: '01081353002', desc: '工作日周一至周五（参考时段 8:30–11:30、14:00–17:00，以当学期公告为准）；良乡西区学活 A204 / 阜成路西区综合楼 109（另见东区一号楼 234）' },
+          { name: '心理中心办公室', num: '010-81353247', dial: '01081353247', desc: '阜成路办公电话：68985935' }
+        ]
+      },
+      {
+        title: '🔧 网络、宿舍报修与办公',
+        items: [
+          { name: '网络故障报修热线', num: '010-68985943', dial: '01068985943', desc: '优先在「掌上北工商」自助报修；无权限报修或统一认证问题拨此电话' },
+          { name: '网信自助语音（改密 / 手机）', num: '010-81353262', dial: '01081353262', desc: '更改预留手机号或统一身份认证登录密码' },
+          { name: '良乡宿舍维修值班', num: '010-81353578', dial: '01081353578', desc: '2022 年值班通告所列良乡学生宿舍 2 号楼电话，日常维修优先走「掌上北工商」APP' },
+          { name: '党政办公室（阜成路）', num: '010-68984661', dial: '01068984661', desc: '摘自学校 2026 年放假值班安排通知' }
+        ]
+      }
+    ];
+
+    const QUICK_PORTALS = [
+      { title: '统一身份认证（信息门户登录）', desc: '使用学号 / 职工号与上网密码登录各类校内系统。', url: PORTAL_SSO_URL, btn: '打开登录 ↗' },
+      { title: '教务处官网', desc: '选课通知、培养方案、补重考及学籍管理官方入口。', url: JWC_URL, btn: '打开教务处 ↗' },
+      { title: '学校校历（含 2026–2027 学年）', desc: '查每学期开学、考试周及寒暑假起止日期。', url: CALENDAR_URL, btn: '查看校历 ↗' },
+      { title: '学生工作部（处）办事指南', desc: '宿舍更换、学生办事流程及各类常用表格下载。', url: XSC_GUIDE_URL, btn: '打开指南 ↗' },
+      { title: '保卫处官网', desc: '安全提示、车证办理及 24 小时值班电话公告。', url: BWC_URL, btn: '打开保卫处 ↗' },
+      { title: '校医院官网', desc: '公费医疗审核通知、科室电话与门诊安排。', url: XYY_URL, btn: '打开校医院 ↗' },
+      { title: '图书馆校外访问（CARSI · 免 VPN）', desc: '2026-09-20 发布：校外访问知网等电子资源免开 VPN 教程。', url: LIB_CARSI_URL, btn: '查看教程 ↗' },
+      { title: '网络与信息化管理中心 FAQ', desc: '校园网连接、故障报修与统一认证常见问题解答。', url: NIC_FAQ_URL, btn: '查看 FAQ ↗' },
+      { title: '2026 年新生 100 问（迎新网 PDF）', desc: '官方汇总校园网、快递、外卖、宿舍、报到等常见疑问。', url: FRESHMAN_100_PDF_URL, btn: '打开 PDF ↗' }
+    ];
+
+    const DELIVERY_INFO = {
+      lx: {
+        campus: '良乡校区',
+        postcode: '102488',
+        baseAddr: '北京市房山区良乡高教园区',
+        expressAddr: '北京市房山区良乡高教园区北京工商大学',
+        expressNote: '快递站已搬至西区操场跑道西侧（如取件点再有调整，以短信 / 菜鸟 APP 显示为准）。',
+        takeoutNote: '外卖员不进宿舍，但可以选择配送进校（慢一些）或者外卖柜自取；具体外卖柜位置以外卖平台定位为准。'
+      },
+      fcl: {
+        campus: '阜成路校区',
+        postcode: '100048',
+        baseAddr: '北京市海淀区阜成路 11 号（东区）、33 号（西区）',
+        expressAddr: '北京市海淀区阜成路 33 号北京工商大学西区',
+        expressAddr2: '北京市海淀区北京工商大学东区',
+        expressNote: '西区快递站位于保卫处后侧；东区驿站具体位置请以校内现场及短信 / 菜鸟通知为准。',
+        takeoutNote: '外卖员不进宿舍，但可以选择配送进校（慢一些）或者外卖柜自取；具体外卖柜位置以外卖平台定位为准。'
+      }
+    };
 
     const TRANSFER_TABS = [
       {
@@ -2014,11 +2219,11 @@
       },
       {
         id: 'dual',
-        label: '双学位',
+        label: '第二学士学位',
         timing: '本科毕业后申请',
         audience: '适合想考研二战的同学',
         highlight: '不能和本专业相同',
-        steps: ['本科毕业后关注招生快讯', '提交双学位申请', '按要求修读不同专业学位'],
+        steps: ['本科毕业后关注招生快讯', '提交第二学士学位申请', '按要求修读不同专业学位'],
         details: [
           '本科毕业后申请，不能和本专业相同。适合想考研二战、希望保持应届状态与学习节奏的同学。'
         ]
@@ -2086,7 +2291,7 @@
         team: '前 5 位核心位，第 6 位及以后加分打折'
       },
       {
-        id: 'comp-gcs', name: '国创赛（原互联网+）', cycle: '8 月报名；总决赛传闻 27.1 月',
+        id: 'comp-gcs', name: '国创赛（原互联网+）', cycle: '8 月报名；2026.12.15 已发总决赛报送通知',
         level: '校赛 → 市赛 → 国赛', levelClass: 'pill-comp-top',
         bonus: '保研加分、综测加分均递进',
         team: '前 5 位核心位，第 6 位及以后加分打折'
@@ -2106,6 +2311,78 @@
     ];
 
     const DEFAULT_ENTRIES = [
+      /* ========== 零、校园救急与常用入口 (quick) ========== */
+      {
+        id: 'quick-phones', category: 'quick', type: '资源清单', priority: 5, policyNote: true,
+        policyText: '电话摘自学校保卫处、校医院、心理中心、网信中心等官网公开页面与公告；若部门号码调整，请以最新官方通告为准。',
+        title: '常用与应急电话速查',
+        summary: '汇总两校区保卫处（24h）、校医院急诊与公费医疗挂号、心理咨询预约、网络与宿舍报修等官方电话，点击即可拨号或复制。',
+        timing: '全学年通用 · 建议保存备用',
+        host: '保卫处 / 校医院 / 心理中心 / 网信中心 / 公共事务处',
+        url: '',
+        phoneWidget: true,
+        overview: '遇到突发状况、夜间晚归、急诊挂号或校园网故障时，可直接在这里一键拨号或复制电话。校外遇险请直接拨打 110。',
+        points: [
+          '良乡校区晚间独自返校或怕黑，可拨打保卫处 010-81351110 说明情况预约护送（阜成路暂未开通）',
+          '网络故障及宿舍日常报修优先通过「掌上北工商」APP 提交，无法自助处理再拨电话'
+        ],
+        pitfalls: [
+          '不同部门座机多按良乡（8135 开头）和阜成路（6898 开头）区分，拨打前留意对应校区',
+          '心理咨询预约时段与具体教室以当学期心理中心公告为准'
+        ],
+        materials: '手机拨号 / 掌上北工商 APP',
+        tags: ['常用电话', '救急', '紧急电话', '保卫处', '81351110', '68984110', '校医院', '急诊', '81353210', '68987022', '心理咨询', '81353002', '报修', '68985943', '81353262', '81353578'],
+        related: ['quick-portals', 'quick-delivery', 'life-medical']
+      },
+      {
+        id: 'quick-portals', category: 'quick', type: '资源清单', priority: 5, policyNote: true,
+        policyText: '部分校内系统仅支持校园网或通过统一身份认证登录后访问；链接均摘自 btbu.edu.cn 官方站点。',
+        title: '学校常用官网入口汇总',
+        summary: '集中收录统一身份认证、教务处、校历、学工办事指南、保卫处、校医院、CARSI 校外查文献教程、网信 FAQ 与 2026 新生 100 问 PDF。',
+        timing: '全学年通用 · 建议收藏',
+        host: '北京工商大学各职能部门官网',
+        url: PORTAL_SSO_URL,
+        urlLabel: '统一身份认证（信息门户登录）',
+        urlActionText: '打开登录 ↗',
+        portalsWidget: true,
+        overview: '不用再到处搜学校二级网站了，这里把最常用到的 9 个官方入口放在一起，支持直接跳转或复制链接。',
+        points: [
+          '2026-09-20 起图书馆已开通 CARSI 校外访问电子资源服务，无需开 VPN 即可凭统一身份认证在任何网络下访问',
+          '想查开学、放假、考试周日期，直接打开下方「学校校历」链接查看最新学年校历'
+        ],
+        pitfalls: [
+          '忘记统一身份认证密码或需改预留手机号，可拨网信自助语音 010-81353262'
+        ],
+        materials: '学号、统一身份认证密码',
+        tags: ['官网', '常用入口', '信息门户', '统一身份认证', 'sso', '教务处', '校历', '办事指南', '保卫处', '校医院', 'CARSI', '免VPN', '新生100问', 'PDF'],
+        related: ['quick-phones', 'life-apps', 'res-library']
+      },
+      {
+        id: 'quick-delivery', category: 'quick', type: '校园实操', priority: 5, policyNote: true,
+        policyText: '两校区快递站、地址与外卖规则以现场标识及外卖平台定位为准。',
+        title: '两校区地址、快递与外卖收货指南',
+        summary: '良乡快递站在西区操场跑道西侧；外卖员不进宿舍，可选配送进校（慢一些）或外卖柜自取，具体位置以外卖平台定位为准。',
+        timing: '全学年通用 · 网购 / 点外卖必看',
+        host: '公共事务处 / 迎新网《新生 100 问》',
+        url: FRESHMAN_100_PDF_URL,
+        urlLabel: '参考：2026 年新生 100 问（PDF）',
+        urlActionText: '打开 PDF ↗',
+        deliveryWidget: true,
+        overview: '填快递和外卖时经常分不清校区门牌号或邮编，这里按良乡与阜成路整理好标准地址并支持一键复制。',
+        points: [
+          '良乡校区快递站已搬至西区操场跑道西侧；阜成路西区快递站位于保卫处后侧',
+          '外卖员不进宿舍，但可以选择配送进校（相对慢一些）或者外卖柜自取',
+          '具体外卖柜位置不固定或可能调整，直接以外卖平台定位为准'
+        ],
+        pitfalls: [
+          '良乡快递站已不在旧的 5 组团西侧，请前往西区操场跑道西侧取件',
+          '阜成路东区和西区街道门牌号不同（东区 11 号 / 西区 33 号），寄大件快递前核对清楚'
+        ],
+        materials: '菜鸟 APP、外卖平台定位',
+        tags: ['快递', '外卖', '快递外卖', '快递地址', '外卖柜', '良乡地址', '阜成路地址', '102488', '100048', '西区操场跑道西侧', '保卫处后侧', '配送进校', '邮编'],
+        related: ['life-dorm', 'life-apps', 'quick-phones']
+      },
+
       /* ========== 一、生活 (life) ========== */
       {
         id: 'life-checkin', category: 'life', type: '校园实操', priority: 5, policyNote: true,
@@ -2228,26 +2505,33 @@
         related: ['life-medical', 'life-dorm', 'acad-course-select']
       },
       {
-        id: 'life-graduation', category: 'life', type: '共创占位', priority: 3, wip: true, policyNote: true,
-        policyText: '每年离校流程与时间安排以学校当年官方通知为准。',
+        id: 'life-graduation', category: 'life', type: '校园实操', priority: 5, policyNote: true,
+        policyText: '内容依据《扬帆起航｜北工商 2026 年毕业离校指南》（北工商学工，2026-10-21 修改）整理；每年具体时间以学校当年官方方案为准。',
         title: '毕业生离校',
-        summary: '已接入《北工商 2026 年毕业生离校指南》官方推文，暂为待共创词条，欢迎学长学姐补充注意事项。',
-        timing: '每年 6 月毕业季',
-        host: '北京工商大学相关部门',
-        url: GRAD_LEAVE_URL,
-        urlLabel: '官方推文入口（2026 版）',
-        urlActionText: '打开推文 ↗',
-        memo: '本人还没毕业，持续摸索中，欢迎学长学姐们补充注意事项～',
-        overview: '已整理《北工商2026年毕业生离校指南》官方推文入口，点击上方按钮即可直接查阅；由于作者尚未毕业，欢迎已毕业或正在办理离校手续的学长学姐在评论区补充实用经验与避坑提醒。',
-        overviewHtml: `已接入<a href="${GRAD_LEAVE_URL}" target="_blank" rel="noopener noreferrer">【北工商2026年毕业生离校指南】</a>官方推文链接；由于作者尚未毕业，持续摸索中，欢迎学长学姐在评论区补充注意事项～`,
+        summary: '已按 2026 官方毕业离校指南 PDF 完整补齐 5–8 月时间轴、11 项可勾选待办、退宿/邮寄/赔书电话与线上系统指引，并附 PDF 下载查看入口。',
+        timing: '5 月下旬至 8 月 31 日（核心集中在 6 月 8–24 日）',
+        host: '北工商学工 / 各学院及职能部门',
+        url: GRAD_LEAVE_PDF_PATH,
+        urlLabel: '官方指南存档（2026 版 PDF · 同目录文件）',
+        urlActionText: '打开 PDF ↗',
+        graduationWidget: true,
+        memo: '原推文链接已失效，已换成完整版 PDF 存档并整理成文字清单。如果 PDF 打不开，说明站长还没把 btbu-2026-graduation-guide.pdf 传进 GitHub 同目录，可先直接看下方完整文字流程～',
+        overview: '已将《扬帆起航｜北工商 2026 年毕业离校指南》完整整理成时间节点表、11 项可勾选待办清单及本研线上系统操作说明，点击上方「打开 PDF ↗」即可查看原版 PDF。',
+        overviewHtml: `已将<a href="${GRAD_LEAVE_PDF_PATH}" target="_blank" rel="noopener noreferrer">【扬帆起航｜北工商 2026 年毕业离校指南（PDF）】</a>整理为下方时间节点表、11 项可勾选待办清单及本研线上离校系统指引（若后续年度日期调整，请以学校当年官方方案为准）。`,
         points: [
-          '待补充：档案转寄、退宿验房、党团关系转出等实操避坑点',
-          '待补充：毕业证/学位证领取与校园卡余额处理说明'
+          '本科生线上系统：校内网或 VPN 登录学务管理系统 →【迎新离校】→【学生毕业离校】（绿色已办 / 灰色无需办 / 红色待办），全部办完联系学院办【离校确认环节】',
+          '研究生线上系统：登录研究生综合管理系统 →【我的研工】→【毕业离校】-【毕业离校申请】或首页【处理中】，数据每天 6 点、12 点、24 点自动更新；全部办完点击“申请离校”并由辅导员线上审核后领证',
+          '重要财务提醒：退费到账前不要注销登记的北京银行卡，毕业生至少留存 6 个月，以便发放毕业生奖学金等费用'
         ],
-        pitfalls: [],
-        materials: '《北工商2026年毕业生离校指南》及学院离校通知',
-        tags: ['毕业生离校', '离校指南', '毕业季', '2026', '待共创'],
-        related: ['grad-work', 'grad-baoyan', 'grad-abroad']
+        pitfalls: [
+          '6 月 21 日（含）起毕业生公费医疗费用自理；审核截止时间为阜成路 6 月 23 日、良乡 6 月 22 日与 24 日',
+          '宿舍钥匙或空调遥控器丢失须自行配齐 / 购买匹配型号补还；6 月 22 日统一清扫，未搬离物品将被处理',
+          '良乡校区图书丢失赔书仅在东区图书馆办理；行李暂存仅面向升学本校研/博/二学位或京内兄弟高校研究生且放假前无法分宿者',
+          '不要等到最后一天才办线上离校手续（研工系统数据每日仅 6 点 / 12 点 / 24 点自动更新，需留出辅导员审核时间）'
+        ],
+        materials: '一卡通、北京银行卡、宿舍钥匙与空调遥控器、党员/团员转接信息、学务/研工系统账号',
+        tags: ['毕业生离校', '离校指南', '离校清单', '退宿', '行李暂存', '行李邮寄', '户口迁移', '党团关系', '公费医疗截止', '图书退还', '助学贷款', '毕业去向', '北京银行卡', 'PDF', '2026'],
+        related: ['grad-work', 'grad-baoyan', 'grad-abroad', 'life-medical']
       },
 
       /* ========== 二、学习 (acad) ========== */
@@ -2374,17 +2658,17 @@
       {
         id: 'acad-transfer', category: 'acad', type: '校园实操', priority: 5, policyNote: true,
         policyText: '具体要求、可选专业及时间每年可能调整，以当年官方通知为准。',
-        title: '转专业、辅修、双学位与微专业',
-        summary: '4 选 1 切换 Tab + 横向对比总览表，含转专业平转/降转与补学分、辅修、双学位、微专业及 3 条可用官方链接。',
-        timing: '转专业 9 月 / 辅修 3 月初 / 双学位毕业后',
+        title: '转专业、辅修、第二学士学位与微专业',
+        summary: '4 选 1 切换 Tab + 横向对比总览表，含转专业平转/降转与补学分、辅修、第二学士学位、微专业及 3 条可用官方链接。',
+        timing: '转专业 9 月 / 辅修 3 月初 / 第二学士学位毕业后',
         host: '教务处 / 招生办公室',
         url: '',
-        overview: '北工商为本科生提供了转专业、辅修、双学位与微专业四类跨专业学习路径。点击下方 Tab 可查看每一项的详细流程、注意点与可用的官方链接：',
+        overview: '北工商为本科生提供了转专业、辅修、第二学士学位与微专业四类跨专业学习路径。点击下方 Tab 可查看每一项的详细流程、注意点与可用的官方链接：',
         transferWidget: true,
         points: [
           '转专业：大二开学 9 月申请，平转要求绩点高、降转多一年成本；转入后务必核对补修学分并及时联系教秘',
           '辅修：每年 3 月初发通知，此前为周末线上上课并有考试，往年开设过金融学（金融科技）、法学、经济统计学',
-          '双学位：本科毕业后申请，不能和本专业相同，适合想考研二战的同学',
+          '第二学士学位：本科毕业后申请，不能和本专业相同，适合想考研二战的同学',
           '微专业：几乎每个学院都会开设，课时少更有趣，适合感兴趣且有课余时间的同学'
         ],
         pitfalls: [
@@ -2392,7 +2676,7 @@
           '辅修或微专业未核对当年最新开设专业名单'
         ],
         materials: '教务处/招办当年官方通知、已修学分核对表',
-        tags: ['转专业', '平转', '降转', '辅修', '双学位', '微专业', '补学分', '教秘', '金融科技', '法学', '经济统计学'],
+        tags: ['转专业', '平转', '降转', '辅修', '第二学士学位', '微专业', '补学分', '教秘', '金融科技', '法学', '经济统计学'],
         related: ['acad-plan', 'acad-course-select']
       },
 
@@ -2449,20 +2733,20 @@
         id: 'comp-gcs', category: 'comp', type: '赛事百科', priority: 5, policyNote: true,
         policyText: '具体赛道、总决赛时间及保研/综测认定规则以官方最终通知及《学生手册》为准。',
         title: '中国国际大学生创新大赛（国创赛 / 原“互联网+”）',
-        summary: '8 月系统报名、五大赛道选其一；传闻总决赛调至 2027.1 月中上旬，校/市/国加分递进且前 5 位不打折。',
-        timing: '8 月系统报名；总决赛传闻调整至 2027 年 1 月中上旬（待官方确认）',
+        summary: '8 月系统报名、五大赛道选其一；2026.12.15 已发总决赛项目报送通知，校/市/国加分递进且前 5 位不打折。',
+        timing: '8 月系统报名；2026 届总决赛项目报送通知已于 2026.12.15 发布',
         host: '教育部等相关部门',
         url: 'cy.ncss.cn',
         cardBadge: '保研+综测递进',
         cardBadgeClass: 'pill-comp-top',
         btbuLevel: '校赛 → 北京市赛 → 国赛',
         bonusRule: '保研加分、综测加分均递进（前 5 位核心位不打折，第 6 位及以后打折）',
-        noticeBanner: '时间变动提示：近期有非官方消息称现场总决赛调整至 2027 年 1 月中上旬（往届参考多在 11 月举办），具体以官方最终通知为准。',
+        noticeBanner: '最新进展（2026-12-15）：全国大学生创业服务网（cy.ncss.cn）已发布《关于报送中国国际大学生创新大赛（2026）总决赛项目的通知》（此前 2026-10-20 已发布优秀项目资源对接活动通知）；现场总决赛具体日程（此前传闻 2027 年 1 月中上旬）仍以官方最终通知为准。',
         overview: '中国国际大学生创新大赛（原互联网+），一般在 8 月系统报名。须在五大可选赛道中选择其一，准备商业/创业计划书与路演展示 PPT。晋级与加分规则同挑战杯：分为校赛—北京市赛—国赛，对应的保研加分与综测加分也是递进的。',
         progressionSteps: [
           { idx: '01', title: '校赛', desc: '多在春夏提前启动并筛选名额' },
           { idx: '02', title: '北京市赛', desc: '市级奖项 · 综测/保研加分提升' },
-          { idx: '03', title: '国赛总决赛', desc: '传闻调至 2027.1 月中上旬（待定）' }
+          { idx: '03', title: '国赛总决赛', desc: '2026.12.15 已发项目报送通知' }
         ],
         tracksTableTitle: '五大可选赛道（选择其一）',
         tracksTableHeaders: ['赛道名称', '特点与往届切入参考'],
@@ -2553,15 +2837,15 @@
         id: 'comp-neccs', category: 'comp', type: '赛事百科', priority: 4, policyNote: true,
         policyText: '本校推免加分仅含挑战杯与国创赛（具体以当年政策为准）；大英赛定级与综测加分请以最新《学生手册》为准。',
         title: '全国大学生英语竞赛（NECCS / 大英赛）',
-        summary: '非英语专业本科生报 C 类，2026 届报名 2025.12.17–2026.3.13 / 初赛 4.12 / 决赛 5.10（已附官网入口）。',
-        timing: '报名 2025.12.17–2026.3.13 / 初赛 4.12 / 决赛 5.10',
+        summary: '非英语专业本科生报 C 类，2027 年（第 29 届）参考报名 2026.12.15–2027.3.15 / 初赛 4.18 / 决赛 5.16（已附官网入口）。',
+        timing: '2027 年（第 29 届）参考：报名 2026.12.15–2027.3.15 / 初赛 2027.4.18 / 决赛 2027.5.16 / 总决赛拟定 8.2–8.7（成都）',
         host: '全国大学生英语竞赛组委会 / 院校组织',
         url: 'www.chinaneccs.cn',
         urlLabel: '大英赛官方入口（NECCS）',
-        overview: '非英语专业本科生报考 C 类。题型覆盖读、听、说、写、译与逻辑推理题，题量大，获奖一般有助于综测及外企/出海营销简历加分（本校推免加分口径目前仅含挑战杯与国创赛，每一届可能不一样，具体以当年政策为准）。',
+        overview: '2027 年（第 29 届）全国参考日程：报名 2026.12.15–2027.3.15，初赛 2027 年 4 月 18 日（周日），决赛 2027 年 5 月 16 日（周日），总决赛拟定 2027 年 8 月 2 日–7 日在四川成都举办。具体截止时间以北工商教务 / 语言与传播学院通知为准。非英语专业本科生报考 C 类，题型覆盖读、听、说、写、译与逻辑推理题，题量大，获奖一般有助于综测及外企/出海营销简历加分（本校推免加分口径目前仅含挑战杯与国创赛，每一届可能不一样，具体以当年政策为准）。',
         points: [
-          '提前刷近几年 C 类真题掌握做题配速',
-          '报名与最新大纲、样题请留意官网及本校教务/外院通知'
+          '2027 年（第 29 届）具体截止时间以北工商教务 / 语言与传播学院通知为准',
+          '提前刷近几年 C 类真题掌握做题配速，并留意官网大纲与样题'
         ],
         pitfalls: [
           '寒假错过校内报名通知',
@@ -2569,7 +2853,7 @@
           '误以为大英赛默认计入本校保研名额加分（目前本校推免加分仅挑战杯和国创赛，具体看当年政策）'
         ],
         materials: '历年 C 类真题集、调频听力耳机与证件',
-        tags: ['大英赛', 'NECCS', '英语C类', '英语优势', '官网'],
+        tags: ['大英赛', 'NECCS', '2027', '第29届', '英语C类', '英语优势', '官网'],
         related: ['grad-abroad', 'comp-guide']
       },
       {
@@ -2935,6 +3219,7 @@
     let activeScope = 'all'; // 'all' | 'starred' | 'board' | 'about' | categoryId
     let boardTab = 'board';
     let medCampusTab = 'lx';
+    let deliveryCampusTab = 'lx';
     let wallFilter = 'all';  // 'all' | 'oa' | 'app' | 'study' | 'life' | 'job'
     let transferTab = 'transfer';
     let libraryTab = 'offline';
@@ -2974,6 +3259,7 @@
               ? p.medicalSteps
               : (p.medChecks && typeof p.medChecks === 'object' ? p.medChecks : {}),
             partySteps: p.partySteps && typeof p.partySteps === 'object' ? p.partySteps : {},
+            graduationSteps: p.graduationSteps && typeof p.graduationSteps === 'object' ? p.graduationSteps : {},
             theme: p.theme === 'dark' ? 'dark' : 'light'
           };
         }
@@ -2988,6 +3274,7 @@
         checkinSteps: {},
         medicalSteps: {},
         partySteps: {},
+        graduationSteps: {},
         theme: 'light'
       };
     }
@@ -3073,6 +3360,23 @@
       }
     }
 
+    function normalizeSafeUrl(raw) {
+      const s = String(raw == null ? '' : raw).trim();
+      if (!s) return { ok: true, value: '' };
+      if (/^\.\/[a-zA-Z0-9._-]+\.pdf$/i.test(s)) return { ok: true, value: s };
+      if (/\s/.test(s) || /[^\x21-\x7E]/.test(s)) return { ok: false, value: '' };
+      if (/^(javascript|data|vbscript|file):/i.test(s)) return { ok: false, value: '' };
+      const candidate = /^https?:\/\//i.test(s) ? s : 'https://' + s;
+      try {
+        const u = new URL(candidate);
+        if (u.protocol !== 'http:' && u.protocol !== 'https:') return { ok: false, value: '' };
+        if (!u.hostname || !u.hostname.includes('.')) return { ok: false, value: '' };
+        return { ok: true, value: candidate };
+      } catch (e) {
+        return { ok: false, value: '' };
+      }
+    }
+
     function applyTheme() {
       document.documentElement.setAttribute('data-theme', state.theme);
       document.getElementById('btnTheme').textContent = state.theme === 'dark' ? '☀️ 浅色' : '🌙 深色';
@@ -3112,6 +3416,18 @@
         ? COMP_COMPARE_ROWS.map(r => `${r.name} ${r.cycle} ${r.level} ${r.bonus} ${r.team}`).join(' ')
         : '';
       const medText = item.medicalWidget ? MEDICAL_STEPS.join(' ') + ' 良乡医院 北大人民医院 转诊单 拔智齿' : '';
+      const phoneText = item.phoneWidget
+        ? QUICK_PHONE_GROUPS.map(g => `${g.title} ${g.items.map(i => `${i.name} ${i.num} ${i.desc}`).join(' ')}`).join(' ')
+        : '';
+      const portalText = item.portalsWidget
+        ? QUICK_PORTALS.map(p => `${p.title} ${p.desc} ${p.url}`).join(' ')
+        : '';
+      const deliveryText = item.deliveryWidget
+        ? ['lx', 'fcl'].map(k => { const d = DELIVERY_INFO[k]; return `${d.campus} ${d.postcode} ${d.baseAddr} ${d.expressAddr} ${d.expressAddr2 || ''} ${d.expressNote} ${d.takeoutNote}`; }).join(' ')
+        : '';
+      const gradText = item.graduationWidget
+        ? GRADUATION_TIMELINE.map(t => `${t.date} ${t.item}`).join(' ') + ' ' + GRADUATION_STEPS.map(s => `${s.deadline} ${s.title} ${s.detail}`).join(' ') + ' ' + GRAD_DORM_2026_URL
+        : '';
       const partyText = item.partyWidget
         ? PARTY_STAGE_GROUPS.map(g => `${g.name} ${g.items.map(i => i.text).join(' ')}`).join(' ') + ' 团推优 考公 考编 政治面貌 ' + PARTY_PDF_URL
         : '';
@@ -3122,7 +3438,7 @@
         item.wip ? '待共创 更新中' : '', catName,
         ...(item.points || []), ...(item.pitfalls || []), ...(item.tags || []),
         wallText, dormText, scholarText, honorText, transferText, ladderText, timelineText,
-        checkinText, choiceText, libText, busText, volText, matText, progText, tracksText, compCmpText, medText, partyText,
+        checkinText, choiceText, libText, busText, volText, matText, phoneText, portalText, deliveryText, gradText, progText, tracksText, compCmpText, medText, partyText,
         state.notes[item.id] || '', commentText
       ].join(' ').toLowerCase();
     }
@@ -3205,7 +3521,7 @@
       if (mBar) {
         const mItems = [
           { scope: 'all', label: '全部', dot: '' },
-          ...CATEGORIES.map(c => ({ scope: c.id, label: c.name, dot: c.color })),
+          ...CATEGORIES.map(c => ({ scope: c.id, label: c.shortName || c.name, dot: c.color })),
           { scope: 'starred', label: '★ 收藏', dot: '' },
           { scope: 'board', label: '讨论', dot: '' },
           { scope: 'about', label: '作者', dot: '' }
@@ -3279,6 +3595,9 @@
           </div>
           <div class="hero-body ${heroCollapsed ? 'collapsed' : ''}">
             <div class="hero-shortcuts">
+              <button type="button" class="hero-chip" data-quick-open="quick-phones">🚨 救急电话</button>
+              <button type="button" class="hero-chip" data-quick-open="quick-portals">🔗 常用官网</button>
+              <button type="button" class="hero-chip" data-quick-open="quick-delivery">📦 快递外卖</button>
               <button type="button" class="hero-chip" data-quick-open="life-checkin">🎒 新生报到</button>
               <button type="button" class="hero-chip" data-quick-open="life-medical">🏥 公费医疗</button>
               <button type="button" class="hero-chip" data-quick-open="life-apps">📢 公众号与 APP</button>
@@ -3367,8 +3686,13 @@
     }
 
     /* Comments Module */
-    function buildCommentSectionHtml(targetId, placeholderText, showNotice = true) {
-      const list = getCommentsFor(targetId);
+    function buildCommentSectionHtml(targetId, placeholderText, showNotice = true, filterBySearch = false) {
+      const rawList = getCommentsFor(targetId);
+      const qLower = filterBySearch ? searchQuery.trim().toLowerCase() : '';
+      const list = qLower ? rawList.filter(c => {
+        const repText = (Array.isArray(c.replies) ? c.replies : []).map(r => `${r.author || ''} ${r.content || ''}`).join(' ');
+        return `${c.author || ''} ${c.content || ''} ${repText}`.toLowerCase().includes(qLower);
+      }) : rawList;
       const total = countCommentThread(targetId);
       const nick = state.profile.nickname || '';
       const grade = state.profile.grade || '大二';
@@ -3376,6 +3700,7 @@
         `<option value="${escapeHtml(g)}" ${grade === g ? 'selected' : ''}>${escapeHtml(g)}</option>`
       ).join('');
 
+      const emptyMsg = qLower ? '没有找到包含该关键词的留言，试试清空或换个词。' : '还没有评论，来写下第一条北工商经验、补充投稿或避坑提醒吧～';
       const listHtml = list.length ? list.map(c => {
         const key = `${targetId}:${c.id}`;
         const isReplying = replyingKey === key;
@@ -3434,14 +3759,14 @@
         `;
       }).join('') : `
         <div style="text-align:center;padding:24px 12px;color:var(--text-muted);font-size:13px;background:var(--surface-soft);border:1px dashed var(--border);border-radius:12px;">
-          还没有评论，来写下第一条北工商经验、补充投稿或避坑提醒吧～
+          ${emptyMsg}
         </div>
       `;
 
       return `
         <div class="wiki-sec-label">
           <span>💬 评论与经验交流</span>
-          <span style="font-weight:500;">共 ${total} 条</span>
+          <span style="font-weight:500;">${qLower ? `匹配 ${list.length} 条主楼 / 共 ${total} 条` : `共 ${total} 条`}</span>
         </div>
         ${showNotice ? `
           <div class="local-notice" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
@@ -3625,7 +3950,7 @@
 
       const inner = document.getElementById('boardContentMount');
       if (boardTab === 'board') {
-        inner.innerHTML = buildCommentSectionHtml(BOARD_ID, '找比赛队友、投稿补充待共创词条，或给 BTBU Wiki 提建议…', true);
+        inner.innerHTML = buildCommentSectionHtml(BOARD_ID, '找比赛队友、投稿补充待共创词条，或给 BTBU Wiki 提建议…', true, true);
         bindCommentEvents(inner, BOARD_ID, () => { renderHeaderAndSearchPanel(0); renderBoardView(); });
       } else {
         if (!feedItems.length) {
@@ -3682,19 +4007,19 @@
         <section class="changelog-box">
           <h3 style="font-size:15.5px;font-weight:700;">📝 本次更新日志</h3>
           <ul class="changelog-list">
-            <li><span class="pill pill-new">V13 最新</span><span><strong>新增页脚访问统计（不蒜子）</strong>：在全站页面底部接入轻量级不蒜子计数器，自动显示本站总访问量（PV）与访客数（UV），部署到正式网址后生效；本地预览或统计服务不可用时自动隐藏，不影响正常浏览。</span></li>
-            <li><span class="pill pill-new">V12</span><span><strong>移动端界面与导航优化</strong>：① 重构手机端顶部栏为单行布局，强化蓝色 <strong>「目录」</strong> 按钮并新增吸顶可横滑板块快捷栏；② 修复资料库卡片在手机端文字被挤压成竖排的排版 bug，改为上下结构等宽双按钮；③ 去重首页重复按钮并替换矢量图标，统一收紧卡片与快捷芯片间距。</span></li>
-            <li><span class="pill pill-new">V10–V11</span><span><strong>接入共享资料库 & 移动端兼容修复</strong>：① 新增 <strong>「各专业复习资料库（共享文件夹）」</strong>词条、侧边栏入口及首页直达条，接入 WPS「资料库」与「资料收集」表单；② 移除 V9 未配置的空壳云端面板与外部脚本依赖，恢复单文件直接运行，不再卡在“正在检查云端配置…”；③ 保留 V9 移动端安全区与输入框防放大优化，改写旧版手机不支持的可选链与空值合并语法；④ 留言板页隐藏热门关键词、补齐图书馆碎碎念右括号，并升级剪贴板复制。</span></li>
-            <li><span class="pill pill-site">外部入口</span><span>全站现共 <strong>19 条</strong>直达链接：<strong>11 条</strong>校内/推文官方入口 + <strong>5 条</strong>竞赛官网 + <strong>1 条</strong>腾讯文档建议反馈表单 + <strong>2 条</strong>WPS 资料库与资料收集链接。</span></li>
-            <li><span class="pill pill-new">历史更新</span><span>已完成四大竞赛（挑战杯/国创赛/大广赛/学院奖）横向对比表、本校推免仅认挑战杯与国创赛加分说明、腾讯文档反馈表单、邮箱替换、新生报到/公费医疗/入党可勾选清单、学校资源全套补全及「毕业生离校」待共创入口。</span></li>
+            <li><span class="pill pill-new">最新更新</span><span><strong>新增「校园救急与常用入口」板块</strong>：收录两校区保卫处（24h）、校医院、心理咨询、网络与宿舍报修电话，9 个学校常用官网入口，以及良乡（西区操场跑道西侧）与阜成路快递地址、外卖配送 / 外卖柜说明。</span></li>
+            <li><span class="pill pill-new">内容完善</span><span><strong>「毕业生离校」已补齐完整指南</strong>：依据 2026 官方离校指南整理 5–8 月时间表、11 项可勾选待办、本研线上系统操作指引并改挂 PDF 存档；大英赛更新至 2027 年（第 29 届）；国创赛补充 2026-12-15 总决赛项目报送通知进展；「第二学士学位」不再混用其他名称。</span></li>
+            <li><span class="pill pill-site">入口与体验</span><span>页面底部计数切换为 Vercount；留言板搜索支持按关键词过滤；收录新词条新增网址格式校验。原站内链接总数已修正，加上本次新增入口，全站现共 <strong>28 条</strong>直达入口（含 1 份同目录 PDF 存档）。</span></li>
+            <li><span class="pill pill-new">此前已上线</span><span>各专业共享复习资料库与资料收集入口、手机端单行导航与板块快捷栏、四大竞赛对比表、腾讯文档建议反馈表单、新生报到 / 公费医疗 / 入党可勾选清单及学校资源全套攻略。</span></li>
           </ul>
         </section>
 
         <section class="wip-hub">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
             <h3 style="font-size:15.5px;font-weight:700;">🛠️ 剩余待共创词条（${wipList.length} 个）</h3>
-            <button type="button" class="btn-amber" id="btnGoBoardFromAuthor">前往综合留言板投稿 →</button>
+            <button type="button" class="btn-amber" data-open-feedback>通过腾讯文档投稿 / 纠错 →</button>
           </div>
+          ${wipList.length ? `
           <div class="wip-hub-grid">
             ${wipList.map(p => `
               <button type="button" class="wip-jump-card" data-jump-wip="${escapeHtml(p.id)}">
@@ -3702,15 +4027,14 @@
                 <div class="wip-jump-sub">${escapeHtml(getCat(p.category).name)} · 去补充投稿 →</div>
               </button>
             `).join('')}
-          </div>
+          </div>` : `<div class="empty-wip-box">目前默认词条均已补齐基础内容～如果发现政策变化、电话调整，或想补充其他学院的专业经验，欢迎点击右上角按钮通过腾讯文档告诉我。</div>`}
         </section>
 
         <section id="authorCommentsMount"></section>
       `;
 
-      const goBoardBtn = document.getElementById('btnGoBoardFromAuthor'); if (goBoardBtn) goBoardBtn.addEventListener('click', () => {
-        activeScope = 'board'; boardTab = 'board'; renderAll();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+      mount.querySelectorAll('[data-open-feedback]').forEach(btn => {
+        btn.addEventListener('click', openFeedbackForm);
       });
 
       mount.querySelectorAll('[data-jump-wip]').forEach(btn => {
@@ -3948,6 +4272,194 @@
           bindCheckinWidgetEvents(body, item);
         });
       });
+    }
+
+    function buildPhoneWidgetHtml() {
+      return `
+        <div>
+          <div class="wiki-sec-label">📞 官方常用与应急电话（点击号码可拨打，点复制可拷贝）</div>
+          <div class="widget-box">
+            ${QUICK_PHONE_GROUPS.map(g => `
+              <div>
+                <div class="quick-group-title">${escapeHtml(g.title)}</div>
+                <div class="phone-grid">
+                  ${g.items.map(it => `
+                    <div class="phone-card">
+                      <div class="phone-card-head">
+                        <span class="phone-name">${escapeHtml(it.name)}</span>
+                      </div>
+                      <div class="phone-num-row">
+                        <a class="phone-link" href="tel:${escapeHtml(it.dial)}">${highlightText(it.num, searchQuery)}</a>
+                        <button type="button" class="copy-mini-btn" data-copy-phone="${escapeHtml(it.num)}">复制</button>
+                      </div>
+                      <div class="phone-desc">${highlightText(it.desc, searchQuery)}</div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function bindPhoneWidgetEvents(body) {
+      const box = body.querySelector('#phoneWidgetMount');
+      if (!box) return;
+      box.querySelectorAll('[data-copy-phone]').forEach(btn => {
+        btn.addEventListener('click', () => copyText(btn.dataset.copyPhone, `已复制电话：${btn.dataset.copyPhone}`));
+      });
+    }
+
+    function buildPortalsWidgetHtml() {
+      return `
+        <div>
+          <div class="wiki-sec-label">🔗 学校常用官网入口（共 ${QUICK_PORTALS.length} 项）</div>
+          <div class="widget-box">
+            <div class="portal-grid">
+              ${QUICK_PORTALS.map(p => `
+                <div class="mini-link-card">
+                  <div class="mini-link-title">${highlightText(p.title, searchQuery)}</div>
+                  <div class="mini-link-desc">${highlightText(p.desc, searchQuery)}</div>
+                  <div class="url-actions">
+                    <a class="url-open-btn" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.btn)}</a>
+                    <button type="button" class="icon-btn" data-copy-portal="${escapeHtml(p.url)}">复制</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindPortalsWidgetEvents(body) {
+      const box = body.querySelector('#portalsWidgetMount');
+      if (!box) return;
+      box.querySelectorAll('[data-copy-portal]').forEach(btn => {
+        btn.addEventListener('click', () => copyText(btn.dataset.copyPortal, '已复制官网链接'));
+      });
+    }
+
+    function buildDeliveryWidgetHtml() {
+      const d = DELIVERY_INFO[deliveryCampusTab] || DELIVERY_INFO.lx;
+      return `
+        <div>
+          <div class="wiki-sec-label">📦 切换校区查看地址、快递站与外卖说明</div>
+          <div class="widget-box">
+            <div class="tab-bar">
+              <button type="button" class="tab-btn ${deliveryCampusTab === 'lx' ? 'active' : ''}" data-del-tab="lx">良乡校区</button>
+              <button type="button" class="tab-btn ${deliveryCampusTab === 'fcl' ? 'active' : ''}" data-del-tab="fcl">阜成路校区</button>
+            </div>
+            <div class="info-box">
+              <strong>${escapeHtml(d.campus)}地址：</strong>${highlightText(d.baseAddr, searchQuery)}（邮编 <strong>${escapeHtml(d.postcode)}</strong>）
+            </div>
+            <div class="mini-link-card">
+              <div class="mini-link-title">📮 快递收货地址与驿站位置</div>
+              <div class="url-text">${highlightText(d.expressAddr, searchQuery)}</div>
+              <div class="url-actions">
+                <button type="button" class="copy-mini-btn" data-copy-del="${escapeHtml(d.expressAddr)}">复制地址</button>
+              </div>
+              ${d.expressAddr2 ? `
+                <div class="url-text" style="margin-top:4px;">${highlightText(d.expressAddr2, searchQuery)}</div>
+                <div class="url-actions">
+                  <button type="button" class="copy-mini-btn" data-copy-del="${escapeHtml(d.expressAddr2)}">复制东区地址</button>
+                </div>` : ''}
+              <div class="mini-link-desc">${highlightText(d.expressNote, searchQuery)}</div>
+            </div>
+            <div class="alert-box">
+              <strong>🥡 外卖说明：</strong>${highlightText(d.takeoutNote, searchQuery)}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindDeliveryWidgetEvents(body) {
+      const box = body.querySelector('#deliveryWidgetMount');
+      if (!box) return;
+      box.querySelectorAll('[data-del-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          deliveryCampusTab = btn.dataset.delTab;
+          box.innerHTML = buildDeliveryWidgetHtml();
+          bindDeliveryWidgetEvents(body);
+        });
+      });
+      box.querySelectorAll('[data-copy-del]').forEach(btn => {
+        btn.addEventListener('click', () => copyText(btn.dataset.copyDel, `已复制：${btn.dataset.copyDel}`));
+      });
+    }
+
+    function buildGraduationWidgetHtml() {
+      const done = GRADUATION_STEPS.filter(s => state.graduationSteps[s.key]).length;
+      return `
+        <div style="margin-bottom:14px;">
+          <div class="wiki-sec-label">🗓️ 2026 届重要时间节点速查表</div>
+          <div class="quick-ref">
+            <div class="table-scroll">
+              <table class="ref-table">
+                <thead><tr><th>参考时间</th><th>办理事项</th></tr></thead>
+                <tbody>
+                  ${GRADUATION_TIMELINE.map(row => `
+                    <tr>
+                      <td class="ref-name">${highlightText(row.date, searchQuery)}</td>
+                      <td class="grad-timeline-note">${highlightText(row.item, searchQuery)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="wiki-sec-label">🎓 毕业生离校完整流程与可勾选清单</div>
+          <div class="widget-box">
+            <div class="progress-row">
+              <span>进度保存在当前浏览器本地，换设备可导出 / 导入 JSON</span>
+              <strong>${done} / ${GRADUATION_STEPS.length} 已完成</strong>
+            </div>
+            <div class="checklist">
+              ${GRADUATION_STEPS.map((st, idx) => {
+                const checked = Boolean(state.graduationSteps[st.key]);
+                return `
+                  <label class="check-step ${checked ? 'checked' : ''}">
+                    <input type="checkbox" data-grad-step="${st.key}" ${checked ? 'checked' : ''} />
+                    <span>
+                      <strong>${idx + 1}. ${highlightText(st.title, searchQuery)}</strong>（${escapeHtml(st.deadline)}）
+                      <span class="grad-check-detail">${highlightText(st.detail, searchQuery)}</span>
+                    </span>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+            <div class="url-bar">
+              <div style="min-width:0;flex:1;">
+                <div style="font-size:11px;color:var(--ok);opacity:0.88;font-weight:700;">公共事务处 · 2026 年毕业生离校学生公寓保障工作方案</div>
+                <div class="url-text">${escapeHtml(GRAD_DORM_2026_URL)}</div>
+              </div>
+              <div class="url-actions">
+                <a class="url-open-btn" href="${escapeHtml(GRAD_DORM_2026_URL)}" target="_blank" rel="noopener noreferrer">查看公告 ↗</a>
+                <button type="button" class="icon-btn" data-copy-grad-url style="border-color:rgba(4,120,87,0.3);color:var(--ok);background:var(--surface);">复制链接</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindGraduationWidgetEvents(body) {
+      const box = body.querySelector('#graduationWidgetMount');
+      if (!box) return;
+      box.querySelectorAll('[data-grad-step]').forEach(chk => {
+        chk.addEventListener('change', () => {
+          state.graduationSteps[chk.dataset.gradStep] = chk.checked;
+          saveState();
+          box.innerHTML = buildGraduationWidgetHtml();
+          bindGraduationWidgetEvents(body);
+        });
+      });
+      const copyGradBtn = box.querySelector('[data-copy-grad-url]');
+      if (copyGradBtn) copyGradBtn.addEventListener('click', () => copyText(GRAD_DORM_2026_URL, '已复制公寓保障方案链接'));
     }
 
     function buildMaterialsWidgetHtml() {
@@ -4447,9 +4959,10 @@
         </div>
       ` : '';
 
-      const fullUrl = item.url ? (item.url.startsWith('http') ? item.url : `https://${item.url}`) : '';
+      const urlCheck = normalizeSafeUrl(item.url);
+      const fullUrl = urlCheck.ok ? urlCheck.value : '';
       const isPdf = fullUrl.toLowerCase().endsWith('.pdf');
-      const urlBlock = item.url ? `
+      const urlBlock = fullUrl ? `
         <div class="url-bar">
           <div style="min-width:0;flex:1;">
             <div style="font-size:11px;color:var(--ok);opacity:0.88;font-weight:700;">${escapeHtml(item.urlLabel || (isPdf ? '官方文件入口（PDF）' : '官方入口域名'))}</div>
@@ -4460,7 +4973,7 @@
             <button type="button" class="icon-btn" id="btnCopyUrl" style="border-color:rgba(4,120,87,0.3);color:var(--ok);background:var(--surface);">复制链接</button>
           </div>
         </div>
-      ` : '';
+      ` : (item.url ? `<div class="url-warning">⚠️ 链接格式无效或不受支持（已禁用跳转）：${escapeHtml(item.url)}</div>` : '');
 
       const dormTableBlock = (item.dormTable && item.dormTable.length) ? `
         <div>
@@ -4680,6 +5193,10 @@
           <div class="wiki-sec-label">词条概述</div>
           <p class="wiki-prose">${overviewContent}</p>
         </div>
+        ${item.phoneWidget ? `<div id="phoneWidgetMount">${buildPhoneWidgetHtml()}</div>` : ''}
+        ${item.portalsWidget ? `<div id="portalsWidgetMount">${buildPortalsWidgetHtml()}</div>` : ''}
+        ${item.deliveryWidget ? `<div id="deliveryWidgetMount">${buildDeliveryWidgetHtml()}</div>` : ''}
+        ${item.graduationWidget ? `<div id="graduationWidgetMount">${buildGraduationWidgetHtml()}</div>` : ''}
         ${item.checkinWidget ? `<div id="checkinWidgetMount">${buildCheckinWidgetHtml(item)}</div>` : ''}
         ${item.medicalWidget ? `<div id="medWidgetMount">${buildMedicalWidgetHtml()}</div>` : ''}
         ${dormTableBlock}
@@ -4714,6 +5231,10 @@
         <section id="drawerCommentsMount"></section>
       `;
 
+      bindPhoneWidgetEvents(body);
+      bindPortalsWidgetEvents(body);
+      bindDeliveryWidgetEvents(body);
+      bindGraduationWidgetEvents(body);
       bindCheckinWidgetEvents(body, item);
       bindMedicalWidgetEvents(body);
       bindAppWallEvents(body, item);
@@ -4730,7 +5251,9 @@
       });
 
       const copyUrlBtn = document.getElementById('btnCopyUrl'); if (copyUrlBtn) copyUrlBtn.addEventListener('click', () => {
-        copyText(fullUrl, `已复制链接：${fullUrl}`);
+        let copyTarget = fullUrl;
+        try { if (fullUrl.startsWith('./')) copyTarget = new URL(fullUrl, window.location.href).href; } catch (e) {}
+        copyText(copyTarget, `已复制链接：${copyTarget}`);
       });
 
       document.getElementById('drawerNoteInput').addEventListener('input', e => {
@@ -4871,6 +5394,13 @@
       const pitfalls = document.getElementById('fPitfalls').value.split('\n').map(s => s.trim()).filter(Boolean);
       const rawTags = document.getElementById('fTags').value.split(/[\s,，、]+/).map(s => s.trim()).filter(Boolean);
       const summary = document.getElementById('fSummary').value.trim();
+      const rawUrlInput = document.getElementById('fUrl');
+      const checkedUrl = normalizeSafeUrl(rawUrlInput.value);
+      if (!checkedUrl.ok) {
+        showToast('网址格式有误，请填写域名或 http/https 链接（勿含空格或中文）');
+        rawUrlInput.focus();
+        return;
+      }
 
       state.customEntries.push({
         id: 'custom-' + Date.now(),
@@ -4882,7 +5412,7 @@
         summary,
         timing: document.getElementById('fTiming').value.trim() || '按需查阅',
         host: '个人补充收录',
-        url: document.getElementById('fUrl').value.trim(),
+        url: checkedUrl.value,
         overview: document.getElementById('fOverview').value.trim() || summary,
         points, pitfalls,
         materials: '可在个人备注或评论区继续补充细节与链接',
@@ -4934,6 +5464,7 @@
           if (d.medicalSteps && typeof d.medicalSteps === 'object') state.medicalSteps = { ...state.medicalSteps, ...d.medicalSteps };
           if (d.medChecks && typeof d.medChecks === 'object') state.medicalSteps = { ...state.medicalSteps, ...d.medChecks };
           if (d.partySteps && typeof d.partySteps === 'object') state.partySteps = { ...state.partySteps, ...d.partySteps };
+          if (d.graduationSteps && typeof d.graduationSteps === 'object') state.graduationSteps = { ...state.graduationSteps, ...d.graduationSteps };
           if (Array.isArray(d.customEntries)) {
             const existIds = new Set(state.customEntries.map(x => x.id));
             d.customEntries.forEach(entry => {
@@ -4994,7 +5525,7 @@
     applyTheme();
     renderAll();
   </script>
-  <!-- 不蒜子访问量统计（仅在 http/https 正式网址下生效，本地双击预览不显示；如加载失败会自动保持隐藏） -->
-  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+  <!-- 页脚访问计数器（Vercount，兼容原 ID；仅在 http/https 正式网址下生效，加载失败自动隐藏） -->
+  <script defer src="https://events.vercount.one/js"></script>
 </body>
 </html>
